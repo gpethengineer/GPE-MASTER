@@ -15,16 +15,15 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-a
 .scr{position:absolute;inset:0;display:none;padding:6cqw;gap:4cqw;grid-template-rows:auto 1fr auto}
 .stage[data-s=standby] #sStandby,.stage[data-s=menu] #sMenu,.stage[data-s=scan] #sScan{display:grid}
 .stage[data-s=saver] #sSaver{display:flex}
-.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:2cqw;padding-bottom:4cqw;border-bottom:.4cqw solid var(--line)}
-.dt{font-size:3.8cqw;color:var(--mut);line-height:1.3;margin-bottom:1cqw}
-.ck{font-size:16cqw;font-weight:200;line-height:.9;white-space:nowrap}
-.ck sup{font-size:5cqw;font-weight:300;vertical-align:top;margin-left:1cqw;color:var(--mut)}
-.us{text-align:right;min-width:0}
-.nm{font-size:5cqw;font-weight:500;line-height:1.2;font-family:'IBM Plex Sans Thai',sans-serif;max-width:42cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rl{font-size:3.8cqw;color:var(--mut);margin-top:.5cqw;white-space:nowrap}
-.cdn{margin:2cqw 0 0 auto;width:26cqw;height:1.2cqw;background:var(--line);border-radius:1cqw}
-.cdn i{display:block;width:100%;height:100%;background:var(--o);border-radius:1cqw}
-.wx{font-size:4.6cqw}.net{font-size:3.8cqw;margin-top:1cqw}
+.hd{display:grid;gap:1.5cqw}
+.hd .r1{display:flex;justify-content:space-between;align-items:baseline;gap:3cqw;white-space:nowrap}
+.hd .dt{font-size:6cqw;color:#c4c4c4;font-family:'IBM Plex Sans Thai',sans-serif;flex:none;line-height:1.3}
+.hd .who{font-size:6cqw;font-weight:500;font-family:'IBM Plex Sans Thai',sans-serif;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:right;line-height:1.3}
+.hd .ck{font-size:16cqw;font-weight:200;line-height:1;white-space:nowrap;text-align:center}
+.hd .st{font-size:3.8cqw;font-family:'IBM Plex Sans Thai',sans-serif;text-align:center}
+.hd .bar{height:1.2cqw;background:var(--line);border-radius:1cqw;margin-top:2cqw}
+.hd .bar i{display:block;width:100%;height:100%;background:var(--o);border-radius:1cqw}
+.hd .bar.fix{height:.4cqw}
 .mid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqw;text-align:center}
 .ic{position:relative;width:30cqw;height:20cqw;margin-bottom:7cqw}
 .ic svg{width:100%;height:100%;display:block}
@@ -103,19 +102,25 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-a
 .done .l1 span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis}.done .l1 span:last-child{flex:none}
 .done .l2{font-size:3.6cqw;opacity:.85;margin-top:.5cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:'IBM Plex Sans Thai',sans-serif}
 .done .pill{display:inline-block;margin-top:4cqw;padding:2cqw 4cqw;border-radius:99cqw;background:#ffd35a;color:#2a1d00;font-size:3.9cqw;font-weight:600;white-space:nowrap}
-.toast{position:absolute;left:50%;top:5cqw;transform:translateX(-50%);max-width:88cqw;background:#e5484d;color:#fff;padding:3cqw 5cqw;border-radius:4cqw;font-size:4.4cqw;z-index:30;opacity:0;pointer-events:none;transition:opacity .2s;text-align:center;font-family:'IBM Plex Sans Thai',sans-serif}
+.toast{position:absolute;left:50%;top:5cqw;transform:translateX(-50%);max-width:88cqw;background:#e5484d;color:#fff;padding:3cqw 5cqw;border-radius:4cqw;font-size:4.4cqw;z-index:50;opacity:0;pointer-events:none;transition:opacity .2s;text-align:center;font-family:'IBM Plex Sans Thai',sans-serif}
 .toast.show{opacity:1}.toast.info{background:#333}
 .hot{position:absolute;right:0;bottom:0;width:14cqw;height:14cqw;z-index:25}
-.set{position:absolute;inset:0;background:rgba(0,0,0,.94);display:none;z-index:40;overflow:auto;padding:6cqw;color-scheme:dark;font-family:'IBM Plex Sans Thai',sans-serif}
-.stage.sett .set{display:block}
-.set h3{font-size:6cqw;margin-bottom:2cqw}.set h3 small{font-size:3.4cqw;color:var(--mut);margin-left:2cqw}
-.set label{display:block;font-size:3.6cqw;color:var(--mut);margin:3cqw 0 1cqw}
-.set input,.set select{width:100%;font:inherit;font-size:4.4cqw;padding:2cqw 3cqw;background:#111;color:#fff;border:1px solid #444;border-radius:2cqw}
-.set .row{display:grid;grid-template-columns:1fr 1fr;gap:3cqw}
-.set .info{font-size:3.6cqw;color:var(--mut);margin:4cqw 0;line-height:1.6}
-.set .btns{display:flex;flex-wrap:wrap;gap:2.5cqw}
-.set .bt{padding:2.5cqw 4cqw;border:1px solid #555;border-radius:2cqw;font-size:4cqw}
-.set .bt.pr{background:var(--g);color:#050505;border-color:var(--g)}
+.set{position:absolute;inset:0;background:#0b0b0b;display:none;flex-direction:column;gap:3.5cqw;z-index:40;overflow:auto;padding:6cqw;color:#fff;color-scheme:dark;font-family:'IBM Plex Sans Thai',sans-serif}
+.stage.sett .set{display:flex}
+.set .th{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:3cqw;border-bottom:.4cqw solid var(--line)}
+.set .th b{font-size:6.4cqw;font-weight:600}.set .th span{font-size:3.6cqw;color:var(--mut)}
+.set .grp{display:grid;gap:3cqw}.set .g2{grid-template-columns:1fr 1fr}.set .g3{grid-template-columns:1fr 1fr 1fr}
+.set .fl label{display:block;font-size:3.6cqw;color:var(--mut);margin-bottom:1.2cqw;white-space:nowrap}
+.set .fl input,.set .fl select{width:100%;height:11cqw;padding:0 3cqw;background:#141414;color:#fff;border:.4cqw solid #3a3a3a;border-radius:2.5cqw;font-size:4.4cqw;font-family:'JetBrains Mono','IBM Plex Sans Thai',sans-serif}
+.set .stats{display:grid;grid-template-columns:repeat(3,1fr);background:#111;border:.4cqw solid #2a2a2a;border-radius:3cqw;padding:3cqw 0}
+.set .stats div{text-align:center;border-left:.4cqw solid #2a2a2a}.set .stats div:first-child{border-left:0}
+.set .stats b{display:block;font-size:8cqw;font-weight:300;line-height:1.1;font-family:'JetBrains Mono',sans-serif}
+.set .stats span{font-size:3.4cqw;color:var(--mut)}
+.set .smsg{font-size:3.4cqw;color:var(--mut);min-height:4.5cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.set .foot{margin-top:auto;display:grid;gap:3cqw}
+.set .fr{display:grid;gap:3cqw}.set .fr.a{grid-template-columns:2fr 1fr}.set .fr.b{grid-template-columns:1fr 1fr 1fr}
+.set .bt{height:12cqw;display:flex;align-items:center;justify-content:center;border:.4cqw solid #555;border-radius:3cqw;font-size:4.4cqw;white-space:nowrap}
+.set .bt.pr{background:var(--g);color:#050505;border-color:var(--g);font-weight:600;font-size:5cqw;height:13cqw}
 html.print,html.print body{overflow:auto;height:auto;background:#fff}
 body.print{color:#000;font-family:'IBM Plex Sans Thai',sans-serif}
 body.print .stage{display:none}
@@ -137,8 +142,10 @@ body.print .stage{display:none}
 
   <section class="scr" id="sStandby">
     <header class="hd">
-      <div><div class="dt"></div><div class="ck"></div></div>
-      <div class="us"><div class="wx" id="wx"></div><div class="net" id="net"></div></div>
+      <div class="r1"><span class="dt"></span><span class="who" id="wx"></span></div>
+      <div class="ck"></div>
+      <div class="st" id="net"></div>
+      <div class="bar fix"></div>
     </header>
     <div class="mid">
       <div class="ic"><svg viewBox="0 0 48 32" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><rect x="1" y="1" width="46" height="30" rx="4"/><circle cx="14" cy="13" r="5"/><path d="M7 26q7-8 14 0"/><path d="M28 11h12M28 17h12"/></svg></div>
@@ -156,8 +163,9 @@ body.print .stage{display:none}
 
   <section class="scr" id="sMenu">
     <header class="hd">
-      <div><div class="dt"></div><div class="ck"></div></div>
-      <div class="us"><div class="nm" id="mName"></div><div class="rl" id="mId"></div><div class="cdn"><i></i></div></div>
+      <div class="r1"><span class="dt"></span><span class="who" id="mName"></span></div>
+      <div class="ck"></div>
+      <div class="bar"><i></i></div>
     </header>
     <div class="cds">
       <button class="k b" data-act="cmd:ISSUE"><div class="tx"><div class="en">ISSUE</div><div class="tt">เบิกทูล</div></div><div class="q" data-qr="CMD:ISSUE"></div></button>
@@ -169,8 +177,9 @@ body.print .stage{display:none}
 
   <section class="scr" id="sScan" data-m="Issue">
     <header class="hd">
-      <div><div class="dt"></div><div class="ck"></div></div>
-      <div class="us"><div class="nm" id="sName"></div><div class="rl" id="sId"></div><div class="cdn"><i></i></div></div>
+      <div class="r1"><span class="dt"></span><span class="who" id="sName"></span></div>
+      <div class="ck"></div>
+      <div class="bar"><i></i></div>
     </header>
     <div class="fbar" id="fbar"></div>
     <div class="lst" id="lst"></div>
@@ -183,14 +192,17 @@ body.print .stage{display:none}
   <div class="done" id="done"><div><div class="c">✓</div><b id="dTitle"></b><div class="dtm" id="dTime"></div><div class="who" id="dWho"></div><div class="rows" id="dRows"></div><div id="dPills"></div></div></div>
 
   <div class="set" id="set">
-    <h3>ตั้งค่าตู้เบิก <small id="sVer"></small></h3>
-    <div class="row"><div><label>เวลาเปิด</label><input type="time" id="fOpen"></div><div><label>เวลาปิด</label><input type="time" id="fClose"></div></div>
-    <div class="row"><div><label>พักจอหลังไม่ใช้งาน (นาที)</label><input type="number" id="fSaver" min="1"></div><div><label>ออกจากระบบอัตโนมัติ (วินาที)</label><input type="number" id="fOut" min="10"></div></div>
-    <label>KIOSK_KEY</label><input type="password" id="fKey" autocomplete="off">
-    <div class="row"><div><label>สภาพอากาศ</label><select id="fWx"><option value="1">เปิด</option><option value="0">ปิด</option></select></div><div></div></div>
-    <div class="row"><div><label>Latitude</label><input id="fLat"></div><div><label>Longitude</label><input id="fLon"></div></div>
-    <div class="info" id="sInfo"></div>
-    <div class="btns"><button class="bt pr" id="sSave">บันทึก</button><button class="bt" id="sFlush">ส่งคิวตอนนี้</button><button class="bt" id="sClr">ล้างรายการที่ส่งไม่สำเร็จ</button><button class="bt" id="sReload">โหลดหน้าใหม่</button><button class="bt" id="sClose">ปิด</button></div>
+    <div class="th"><b>ตั้งค่าตู้เบิก</b><span id="sVer"></span></div>
+    <div class="grp g2"><div class="fl"><label>เวลาเปิด</label><input type="time" id="fOpen"></div><div class="fl"><label>เวลาปิด</label><input type="time" id="fClose"></div></div>
+    <div class="grp g2"><div class="fl"><label>พักจอ (นาที)</label><input type="number" id="fSaver" min="1"></div><div class="fl"><label>ออกจากระบบ (วินาที)</label><input type="number" id="fOut" min="10"></div></div>
+    <div class="grp"><div class="fl"><label>KIOSK_KEY</label><input type="password" id="fKey" autocomplete="off"></div></div>
+    <div class="grp g3"><div class="fl"><label>สภาพอากาศ</label><select id="fWx"><option value="1">เปิด</option><option value="0">ปิด</option></select></div><div class="fl"><label>Latitude</label><input id="fLat"></div><div class="fl"><label>Longitude</label><input id="fLon"></div></div>
+    <div class="stats"><div><b id="stQ">0</b><span>คิวรอส่ง</span></div><div><b id="stF">0</b><span>ส่งไม่สำเร็จ</span></div><div><b id="stT">0</b><span>ทูลในเครื่อง</span></div></div>
+    <div class="smsg" id="sMsg"></div>
+    <div class="foot">
+      <div class="fr a"><button class="bt pr" id="sSave">บันทึก</button><button class="bt" id="sClose">ปิด</button></div>
+      <div class="fr b"><button class="bt" id="sFlush">ส่งคิว</button><button class="bt" id="sClr">ล้างที่ค้าง</button><button class="bt" id="sReload">โหลดใหม่</button></div>
+    </div>
   </div>
 
   <div class="toast" id="toast"></div>
@@ -416,7 +428,7 @@ const home = () => isClosed() ? 'saver' : 'standby';
 const touch = () => { S.t = Date.now(); };
 function updateClocks() {
   const d = new Date(), hm = pad(d.getHours()) + ':' + pad(d.getMinutes()), ss = pad(d.getSeconds());
-  $$('.ck').forEach(e => { e.innerHTML = hm + '<sup>' + ss + '</sup>'; });
+  $$('.ck').forEach(e => { e.textContent = hm + ':' + ss; });
   $$('.svk').forEach(e => { e.textContent = hm; });
   const dt = d.toLocaleDateString('th-TH', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
   $$('.dt').forEach(e => { e.textContent = dt; });
@@ -469,7 +481,7 @@ function recentRows() {
   return rows.slice(0, 3);
 }
 function renderMenu() {
-  $('#mName').textContent = S.emp.name; $('#mId').textContent = 'รหัส ' + S.emp.id;
+  $('#mName').textContent = shortName(S.emp.name);
   const rows = recentRows();
   $('#mRecent').innerHTML = rows.length ? rows.map(r =>
     '<div class="r"><b>' + esc(r.time) + '</b><i class="d" style="background:' + (r.type === 'Issue' ? 'var(--b)' : r.type === 'Return' ? 'var(--g)' : 'var(--o)') + '"></i><span class="it">' +
@@ -485,7 +497,7 @@ function lineHtml(l) {
 function renderScan() {
   const m = MODES[S.mode]; if (!m) return;
   $('#sScan').dataset.m = S.mode;
-  $('#sName').textContent = S.emp.name; $('#sId').textContent = 'รหัส ' + S.emp.id;
+  $('#sName').textContent = shortName(S.emp.name);
   $('#fbar').innerHTML = '<span class="tt">' + m.th + '</span><span class="cnt">' + (S.lines.length ? S.lines.length + ' รายการ' : 'ยังไม่มีรายการ') + '</span>';
   const L = $('#lst');
   L.innerHTML = S.lines.length ? S.lines.map(lineHtml).join('') :
@@ -612,8 +624,9 @@ function openSettings() {
   S.settings = true;
   $('#fOpen').value = cfg.open; $('#fClose').value = cfg.close; $('#fSaver').value = cfg.saverMin; $('#fOut').value = cfg.logoutSec;
   $('#fKey').value = cfg.key; $('#fWx').value = cfg.weather ? '1' : '0'; $('#fLat').value = cfg.lat; $('#fLon').value = cfg.lon;
-  $('#sVer').textContent = 'GPE Tool Kiosk v1.1';
-  $('#sInfo').textContent = 'คิวรอส่ง ' + queue.length + ' · ส่งไม่สำเร็จ ' + failed.length + (failed[0] ? ' (ล่าสุด: ' + failed[0].msg + ')' : '') + ' · ทูลในเครื่อง ' + tools.length + ' รายการ';
+  $('#sVer').textContent = 'GPE Tool Kiosk v1.2';
+  $('#stQ').textContent = queue.length; $('#stF').textContent = failed.length; $('#stT').textContent = tools.length;
+  $('#sMsg').textContent = failed[0] ? 'ล่าสุด: ' + failed[0].msg : '';
   $('#stage').classList.add('sett');
 }
 function closeSettings() { S.settings = false; $('#stage').classList.remove('sett'); touch(); render(); }
@@ -626,7 +639,7 @@ $('#sSave').addEventListener('click', () => {
 });
 $('#sClose').addEventListener('click', closeSettings);
 $('#sFlush').addEventListener('click', () => { flush(); info('กำลังส่งคิว…'); });
-$('#sClr').addEventListener('click', () => { failed = []; lsSet('kiosk.failed', null); render(); $('#sInfo').textContent = 'ล้างแล้ว'; });
+$('#sClr').addEventListener('click', () => { failed = []; lsSet('kiosk.failed', null); render(); $('#stF').textContent = '0'; $('#sMsg').textContent = 'ล้างแล้ว'; });
 $('#sReload').addEventListener('click', () => location.reload());
 $('#hot').addEventListener('dblclick', openSettings);
 
@@ -657,7 +670,7 @@ function tick() {
   const idle = (Date.now() - S.t) / 1000;
   if (S.emp && (S.screen === 'menu' || S.screen === 'scan')) {
     const left = cfg.logoutSec - idle;
-    $$('.cdn i').forEach(i => { i.style.width = Math.max(0, left / cfg.logoutSec * 100) + '%'; });
+    $$('.hd .bar i').forEach(i => { i.style.width = Math.max(0, left / cfg.logoutSec * 100) + '%'; });
     if (left <= 0) logout('หมดเวลา — ออกจากระบบอัตโนมัติ');
   } else if (S.screen === 'standby') {
     if (isClosed() || idle > cfg.saverMin * 60) go('saver');
