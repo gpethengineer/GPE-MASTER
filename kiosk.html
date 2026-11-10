@@ -717,7 +717,7 @@ function showDone(m, lines, warn) {
   }).join('') + (lines.length > 4 ? '<div class="row"><div class="l1"><span>…อีก ' + (lines.length - 4) + ' รายการ</span></div></div>' : '');
   $('#dPills').innerHTML = warn ? '<span class="pill">⚠ ยอดไม่พอ — ตรวจสต็อกจริง</span>' : '';
   beep('ok');
-  clearTimeout(S.dt); S.dt = setTimeout(() => logout(), 3000);
+  clearTimeout(S.dt); S.dt = setTimeout(() => { S.lines = []; S.mode = ''; touch(); go('menu'); }, 3000);   // ยิงตกลงแล้วกลับเมนู (ยังล็อกอินอยู่) · ออกจากระบบเมื่อครบเวลาที่ตั้งเท่านั้น
 }
 
 /* ---------- เมนูตั้งค่า (ซ่อน: กดสองครั้งมุมขวาล่าง) ---------- */
@@ -725,7 +725,7 @@ function openSettings() {
   S.settings = true;
   $('#fOpen').value = cfg.open; $('#fClose').value = cfg.close; $('#fSaver').value = cfg.saverMin; $('#fOut').value = cfg.logoutSec;
   $('#fKey').value = cfg.key; $('#fWx').value = cfg.weather ? '1' : '0'; $('#fLat').value = cfg.lat; $('#fLon').value = cfg.lon;
-  $('#sVer').textContent = 'GPE Tool Kiosk v1.3';
+  $('#sVer').textContent = 'GPE Tool Kiosk v1.4';
   $('#stQ').textContent = queue.length; $('#stF').textContent = failed.length; $('#stT').textContent = tools.length;
   $('#sMsg').textContent = failed[0] ? 'ล่าสุด: ' + failed[0].msg : '';
   $('#stage').classList.add('sett');
