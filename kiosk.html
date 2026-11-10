@@ -135,6 +135,98 @@ body.print .stage{display:none}
 .pc.c{height:92mm;gap:3mm;justify-content:center}.pc.c .pq{width:58mm;height:58mm}
 .pc.c .pt b{font-size:20pt}.pc.c .pt span{font-size:12pt}
 @media print{.tb{display:none}@page{size:A4;margin:8mm}}
+
+/* ================= แนวนอน 16:9 (html[data-o=land]) ================= */
+html[data-o=land] .stage{width:min(100vw,177.78vh);height:min(100vh,56.25vw)}
+html[data-o=land] .scr{padding:3cqw 3.2cqw;gap:1.8cqw}
+html[data-o=land] .hd{grid-template-columns:1fr auto 1fr;align-items:center;gap:0 2cqw;padding-bottom:1.2cqw}
+html[data-o=land] .hd .r1{display:contents}
+html[data-o=land] .hd .dt{grid-column:1;grid-row:1;font-size:2.4cqw}
+html[data-o=land] .hd .who{grid-column:3;grid-row:1;font-size:2.4cqw}
+html[data-o=land] .hd .ck{grid-column:2;grid-row:1;font-size:6.4cqw}
+html[data-o=land] .hd .st{grid-column:2;grid-row:2;font-size:1.5cqw}
+html[data-o=land] .hd .bar{grid-column:1/-1;height:.5cqw;margin-top:1.2cqw}
+html[data-o=land] .hd .bar.fix{height:.2cqw}
+html[data-o=land] #sStandby{grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;column-gap:2.5cqw}
+html[data-o=land] #sStandby .hd{grid-column:1/-1}
+html[data-o=land] .mid{gap:.6cqw}
+html[data-o=land] .ic{width:11cqw;height:7.4cqw;margin-bottom:2.4cqw}
+html[data-o=land] .ic:after{inset:-1.4cqw;border-width:.3cqw;border-radius:2.2cqw}
+html[data-o=land] .big{font-size:4.4cqw}
+html[data-o=land] .big br{display:none}
+html[data-o=land] .sub{font-size:2cqw}
+html[data-o=land] .or{border-radius:2.2cqw;padding:2cqw 2.4cqw;min-height:0}
+html[data-o=land] .or .h{font-size:2cqw;font-weight:600}
+html[data-o=land] .pill{font-size:1.7cqw;padding:.2cqw 1cqw;border-radius:1cqw}
+html[data-o=land] .or svg{margin:1.2cqw 0}
+html[data-o=land] .or .l{font-size:1.9cqw;gap:.9cqw}
+html[data-o=land] .sv{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:3cqw}
+html[data-o=land] .svk{font-size:13cqw;text-align:center}
+html[data-o=land] .cm{font-size:2.3cqw;margin-bottom:1.2cqw}
+html[data-o=land] .cg{gap:.3cqw 0}
+html[data-o=land] .cw{font-size:1.5cqw;line-height:2.6cqw}
+html[data-o=land] .cd{font-size:2cqw;line-height:3.6cqw;height:3.6cqw}
+html[data-o=land] .cd.t{width:3.6cqw}
+html[data-o=land] .cds{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none;gap:2cqw}
+html[data-o=land] .cds .k{border-radius:2.2cqw;padding:2cqw 2.2cqw}
+html[data-o=land] .cds .en{font-size:1.3cqw}
+html[data-o=land] .cds .tt{font-size:3.4cqw}
+html[data-o=land] .cds .q{width:15cqw;height:15cqw}
+html[data-o=land] .sec{gap:.8cqw}
+html[data-o=land] .sh{font-size:1.3cqw}
+html[data-o=land] .rc{font-size:1.8cqw;gap:.6cqw}
+html[data-o=land] .r{gap:1cqw}
+html[data-o=land] .r b{width:5cqw}
+html[data-o=land] .r .d{width:1cqw;height:1cqw}
+html[data-o=land] #sScan{grid-template-columns:1fr 27cqw;grid-template-rows:auto auto minmax(0,1fr);column-gap:2.2cqw;row-gap:1.4cqw}
+html[data-o=land] #sScan .hd{grid-column:1/-1}
+html[data-o=land] #sScan .fbar{grid-column:1;grid-row:2;border-radius:1.8cqw;padding:1cqw 2cqw;gap:2cqw}
+html[data-o=land] #sScan .fbar .tt{font-size:3cqw}
+html[data-o=land] #sScan .fbar .cnt{font-size:2cqw}
+html[data-o=land] #sScan .lst{grid-column:1;grid-row:3;gap:1cqw}
+html[data-o=land] #sScan .sheet{grid-column:2;grid-row:2/4;grid-template-columns:1fr;grid-template-rows:1fr 1fr;gap:1.6cqw}
+html[data-o=land] .sheet .k{flex-direction:row;padding:1.4cqw 1.8cqw;gap:1.4cqw;justify-content:center;border-radius:2.2cqw}
+html[data-o=land] .sheet .q{width:11cqw;height:11cqw}
+html[data-o=land] .sheet .tt{font-size:3cqw}
+html[data-o=land] .ln{gap:1.5cqw;border-width:.25cqw;border-radius:1.8cqw;padding:1.1cqw 1.8cqw}
+html[data-o=land] .ln .nmx{font-size:2.3cqw;line-height:1.2}
+html[data-o=land] .ln small{font-size:1.55cqw;margin-top:.2cqw}
+html[data-o=land] .ln .qn{font-size:4.2cqw}
+html[data-o=land] .ln .qn i{font-size:1.5cqw;margin-top:.3cqw}
+html[data-o=land] .emp{gap:1.2cqw}
+html[data-o=land] .emp .eic{width:8cqw;height:8cqw}
+html[data-o=land] .emp .eb{font-size:3cqw}
+html[data-o=land] .emp .es{font-size:1.7cqw}
+html[data-o=land] .done{padding:4cqw 5cqw}
+html[data-o=land] .done>div{display:grid;grid-template-columns:.8fr 1.2fr;column-gap:3cqw;align-items:center;justify-items:center}
+html[data-o=land] .done .c{grid-column:1;grid-row:1;width:11cqw;height:11cqw;border-width:.5cqw;font-size:6cqw;margin:0 0 1.6cqw}
+html[data-o=land] .done b{grid-column:1;grid-row:2;font-size:3.4cqw}
+html[data-o=land] .done .dtm{grid-column:1;grid-row:3;font-size:6cqw;margin-top:.4cqw}
+html[data-o=land] .done .who{grid-column:1;grid-row:4;font-size:2.2cqw;margin-top:1cqw}
+html[data-o=land] .done #dPills{grid-column:1;grid-row:5}
+html[data-o=land] .done .rows{grid-column:2;grid-row:1/span 5;width:100%;justify-self:stretch;margin:0;gap:1cqw}
+html[data-o=land] .done .row{border-radius:1.4cqw;padding:1cqw 1.6cqw}
+html[data-o=land] .done .l1{font-size:2.2cqw;gap:1.4cqw}
+html[data-o=land] .done .l2{font-size:1.6cqw;margin-top:.2cqw}
+html[data-o=land] .done .pill{margin-top:1.4cqw;padding:.8cqw 1.8cqw;font-size:1.7cqw}
+html[data-o=land] .toast{top:2cqw;max-width:60cqw;padding:1cqw 2cqw;border-radius:1.4cqw;font-size:2cqw}
+html[data-o=land] .hot{width:8cqw;height:8cqw}
+html[data-o=land] .stage.sett .set{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:auto auto auto auto 1fr auto;gap:1.4cqw;padding:3cqw 3.2cqw;align-content:stretch}
+html[data-o=land] .set .th{grid-column:1/-1;padding-bottom:1.2cqw;border-bottom-width:.2cqw}
+html[data-o=land] .set .th b{font-size:2.8cqw}
+html[data-o=land] .set .th span{font-size:1.5cqw}
+html[data-o=land] .set .grp{display:contents}
+html[data-o=land] .set .fl label{font-size:1.4cqw;margin-bottom:.5cqw}
+html[data-o=land] .set .fl input,html[data-o=land] .set .fl select{height:4.4cqw;padding:0 1.2cqw;border-width:.2cqw;border-radius:1.1cqw;font-size:1.9cqw}
+html[data-o=land] .set .stats{grid-column:1/-1;border-width:.2cqw;border-radius:1.4cqw;padding:1.2cqw 0}
+html[data-o=land] .set .stats div{border-left-width:.2cqw}
+html[data-o=land] .set .stats b{font-size:3.4cqw}
+html[data-o=land] .set .stats span{font-size:1.4cqw}
+html[data-o=land] .set .smsg{grid-column:1/-1;font-size:1.4cqw;min-height:0;align-self:start}
+html[data-o=land] .set .foot{grid-column:1/-1;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr;gap:1.4cqw;margin-top:0}
+html[data-o=land] .set .fr{display:contents}
+html[data-o=land] .set .bt{height:5cqw;font-size:1.9cqw;border-width:.2cqw;border-radius:1.4cqw}
+html[data-o=land] .set .bt.pr{height:5cqw;font-size:2cqw}
 </style>
 </head>
 <body>
@@ -213,6 +305,15 @@ body.print .stage{display:none}
 <script>
 (function () {
 'use strict';
+/* ---------- แนวจอ: ?o=land | ?o=port บังคับได้ · ปกติตามสัดส่วนหน้าต่าง ---------- */
+function applyOrient() {
+  const o = new URLSearchParams(location.search).get('o');
+  const land = o === 'land' ? true : o === 'port' ? false : window.innerWidth >= window.innerHeight;
+  document.documentElement.dataset.o = land ? 'land' : 'port';
+}
+applyOrient(); window.addEventListener('resize', applyOrient);
+const isLand = () => document.documentElement.dataset.o === 'land';
+
 const API_URL = 'https://script.google.com/macros/s/AKfycbyrpZTBmlFIVPMXOWgnyb58LyDvL-yoZ1-wkAGAbN7LPziTTy3aiLQrSfXQsge_LMSDLA/exec';
 const BOX_CATS = ['Carbide Insert'];     // หมวดที่นับเป็นกล่อง (ต้องมี Pcs / Box ในชีต)
 const MODES = {
@@ -465,7 +566,7 @@ function renderStandby() {
   const low = tools.map(t => ({ t: t, s: stockOf(t.id) })).filter(x => x.s.status === 'OUT' || x.s.status === 'LOW')
     .sort((a, b) => (a.s.status === 'OUT' ? 0 : 1) - (b.s.status === 'OUT' ? 0 : 1) || a.s.tot - b.s.tot);
   $('#lowN').textContent = low.length ? low.length + ' รายการ' : 'ปกติ';
-  $('#lowL').innerHTML = low.length ? low.slice(0, 3).map(x => '<span>' + esc(x.t.desc || x.t.id) + ' · เหลือ ' + stockTxt(x.t, 'New') + '</span>').join('') : '<span>ไม่มีทูลใกล้หมด ✓</span>';
+  $('#lowL').innerHTML = low.length ? low.slice(0, isLand() ? 5 : 3).map(x => '<span>' + esc(x.t.desc || x.t.id) + ' · เหลือ ' + stockTxt(x.t, 'New') + '</span>').join('') : '<span>ไม่มีทูลใกล้หมด ✓</span>';
   $('#wx').textContent = wxText;
   $('#sSaver').classList.toggle('closed', isClosed());
   renderCal();
@@ -624,7 +725,7 @@ function openSettings() {
   S.settings = true;
   $('#fOpen').value = cfg.open; $('#fClose').value = cfg.close; $('#fSaver').value = cfg.saverMin; $('#fOut').value = cfg.logoutSec;
   $('#fKey').value = cfg.key; $('#fWx').value = cfg.weather ? '1' : '0'; $('#fLat').value = cfg.lat; $('#fLon').value = cfg.lon;
-  $('#sVer').textContent = 'GPE Tool Kiosk v1.2';
+  $('#sVer').textContent = 'GPE Tool Kiosk v1.3';
   $('#stQ').textContent = queue.length; $('#stF').textContent = failed.length; $('#stT').textContent = tools.length;
   $('#sMsg').textContent = failed[0] ? 'ล่าสุด: ' + failed[0].msg : '';
   $('#stage').classList.add('sett');
@@ -677,7 +778,7 @@ function tick() {
   } else if (S.screen === 'saver') {
     $('#sSaver').classList.toggle('closed', isClosed());
     renderCal();
-    if (new Date().getSeconds() === 0) $('#sSaver .sv').style.transform = 'translate(' + (Math.random() * 10 - 5) + 'cqw,' + (Math.random() * 10 - 5) + 'cqw)';
+    if (new Date().getSeconds() === 0) $('#sSaver .sv').style.transform = 'translate(' + (Math.random() * 10 - 5) + 'cqw,' + (Math.random() * 6 - 3) + 'cqw)';
   }
 }
 
@@ -720,6 +821,7 @@ function boot() {
   setInterval(tick, 1000);
   setInterval(() => { if (S.screen === 'standby' || S.screen === 'saver') refreshCat(); flush(); }, 60000);
   setInterval(loadWx, 1800000);
+  window.addEventListener('resize', render);
 }
 if (new URLSearchParams(location.search).get('print')) runPrint(); else boot();
 })();
