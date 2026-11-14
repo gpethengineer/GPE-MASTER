@@ -106,7 +106,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-a
 .done .pill{display:inline-block;margin-top:4cqw;padding:2cqw 4cqw;border-radius:99cqw;background:#ffd35a;color:#2a1d00;font-size:3.9cqw;font-weight:600;white-space:nowrap}
 .toast{position:absolute;left:50%;top:5cqw;transform:translateX(-50%);max-width:88cqw;background:#e5484d;color:#fff;padding:3cqw 5cqw;border-radius:4cqw;font-size:4.4cqw;z-index:50;opacity:0;pointer-events:none;transition:opacity .2s;text-align:center}
 .toast.show{opacity:1}.toast.info{background:#333}
-.hot{position:absolute;right:0;bottom:0;width:14cqw;height:14cqw;z-index:25}
+.hot{position:absolute;right:0;bottom:0;width:18cqw;height:18cqw;z-index:25}
 .set{position:absolute;inset:0;background:#0b0b0b;display:none;flex-direction:column;gap:3.5cqw;z-index:40;overflow:auto;padding:6cqw;color:#fff;color-scheme:dark}
 .stage.sett .set{display:flex}
 .set .th{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:3cqw;border-bottom:.4cqw solid var(--line)}
@@ -212,7 +212,7 @@ html[data-o=land] .done .l1{font-size:2.2cqw;gap:1.4cqw}
 html[data-o=land] .done .l2{font-size:1.6cqw;margin-top:.2cqw}
 html[data-o=land] .done .pill{margin-top:1.4cqw;padding:.8cqw 1.8cqw;font-size:1.7cqw}
 html[data-o=land] .toast{top:2cqw;max-width:60cqw;padding:1cqw 2cqw;border-radius:1.4cqw;font-size:2cqw}
-html[data-o=land] .hot{width:8cqw;height:8cqw}
+html[data-o=land] .hot{width:10cqw;height:10cqw}
 html[data-o=land] .stage.sett .set{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:auto auto auto auto 1fr auto;gap:1.4cqw;padding:3cqw 3.2cqw;align-content:stretch}
 html[data-o=land] .set .th{grid-column:1/-1;padding-bottom:1.2cqw;border-bottom-width:.2cqw}
 html[data-o=land] .set .th b{font-size:2.8cqw}
@@ -230,6 +230,24 @@ html[data-o=land] .set .fr{display:contents}
 html[data-o=land] .set .bt{height:5cqw;font-size:1.9cqw;border-width:.2cqw;border-radius:1.4cqw}
 html[data-o=land] .set .bt.pr{height:5cqw;font-size:2cqw}
 </style>
+<script>
+/* ตัวแปลงหน่วย cqw → px สำหรับเบราว์เซอร์รุ่นเก่า (เช่น Firefox < 110) — เบราว์เซอร์ใหม่ข้ามไปเอง */
+(function () {
+  if (window.CSS && CSS.supports && CSS.supports('width', '1cqw')) return;
+  var st = document.querySelector('style'); if (!st) return;
+  var src = st.textContent, out = document.createElement('style');
+  document.head.appendChild(out);
+  function apply() {
+    var land = document.documentElement.getAttribute('data-o') === 'land';
+    var w = land ? Math.min(innerWidth, innerHeight * 16 / 9) : Math.min(innerWidth, innerHeight * 9 / 16);
+    var u = w / 100;
+    out.textContent = src.replace(/(-?\d*\.?\d+)cqw/g, function (m, n) { return (parseFloat(n) * u).toFixed(2) + 'px'; });
+  }
+  apply();
+  window.addEventListener('resize', apply);
+  new MutationObserver(apply).observe(document.documentElement, { attributes: true, attributeFilter: ['data-o'] });
+})();
+</script>
 </head>
 <body>
 <div class="stage" id="stage" data-s="standby">
@@ -613,7 +631,7 @@ function enter(emp, token) { clearTimeout(S.dt); S.emp = emp; S.token = token; S
 function logout(msg) { clearTimeout(S.dt); S.emp = null; S.token = ''; S.mode = ''; S.lines = []; touch(); go(home()); if (msg) info(msg); }
 function login(id) {
   if (S.busy) return;
-  if (!cfg.key) return err('ยังไม่ได้ตั้ง KIOSK_KEY — กดสองครั้งที่มุมขวาล่างของจอ');
+  if (!cfg.key) return err('ยังไม่ได้ตั้ง KIOSK_KEY — กด F2 หรือพิมพ์ CMD:SETTINGS เพื่อตั้งค่า');
   S.busy = true; info('กำลังตรวจบัตร…');
   call({ action: 'kioskLogin', empId: id, key: cfg.key, ver: cat ? cat.ver : '' }, { tries: 2, timeout: 10000 }).then(d => {
     applyServer(d);
@@ -674,6 +692,7 @@ function onScan(raw) {
   touch();
   const code = String(raw || '').trim(); if (!code) return;
   const u = code.toUpperCase();
+  if (u === 'CMD:SETTINGS') return openSettings();
   if (u.indexOf('EMP:') === 0) return onCard(code.slice(4));
   if (u.indexOf('CMD:') === 0) return onCmd(code.slice(4).trim());
   if (S.screen === 'done') return;
@@ -722,12 +741,12 @@ function showDone(m, lines, warn) {
   clearTimeout(S.dt); S.dt = setTimeout(() => { S.lines = []; S.mode = ''; touch(); go('menu'); }, 3000);   // ยิงตกลงแล้วกลับเมนู (ยังล็อกอินอยู่) · ออกจากระบบเมื่อครบเวลาที่ตั้งเท่านั้น
 }
 
-/* ---------- เมนูตั้งค่า (ซ่อน: กดสองครั้งมุมขวาล่าง) ---------- */
+/* ---------- เมนูตั้งค่า (F2 · พิมพ์ CMD:SETTINGS · ดับเบิลคลิกมุมขวาล่าง · Esc ปิด) ---------- */
 function openSettings() {
   S.settings = true;
   $('#fOpen').value = cfg.open; $('#fClose').value = cfg.close; $('#fSaver').value = cfg.saverMin; $('#fOut').value = cfg.logoutSec;
   $('#fKey').value = cfg.key; $('#fWx').value = cfg.weather ? '1' : '0'; $('#fLat').value = cfg.lat; $('#fLon').value = cfg.lon;
-  $('#sVer').textContent = 'GPE Tool Kiosk v1.5';
+  $('#sVer').textContent = 'GPE Tool Kiosk v1.6';
   $('#stQ').textContent = queue.length; $('#stF').textContent = failed.length; $('#stT').textContent = tools.length;
   $('#sMsg').textContent = failed[0] ? 'ล่าสุด: ' + failed[0].msg : '';
   $('#stage').classList.add('sett');
@@ -749,6 +768,8 @@ $('#hot').addEventListener('dblclick', openSettings);
 /* ---------- รับค่าจากเครื่องสแกน (ทำงานเหมือนคีย์บอร์ด) + คลิกเมาส์ ---------- */
 let buf = '', lastK = 0;
 document.addEventListener('keydown', e => {
+  if (e.key === 'F2') { e.preventDefault(); if (!S.settings) openSettings(); return; }
+  if (e.key === 'Escape' && S.settings) { e.preventDefault(); closeSettings(); return; }
   const a = document.activeElement;
   if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
   if (e.ctrlKey || e.altKey || e.metaKey) return;
